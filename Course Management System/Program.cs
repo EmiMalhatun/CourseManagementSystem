@@ -44,7 +44,7 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-string connectionString = "Server=(localdb)\\MSSQLLocalDB;Database=CourseManagementSystemDB;Integrated Security=true;TrustServerCertificate=true;";
+string connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<CourseManagementContext>(options =>
     options.UseSqlServer(connectionString));
 
